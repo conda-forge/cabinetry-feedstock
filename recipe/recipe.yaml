@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.6.0"
+  version: "0.7.0"
   python_min: "3.8"
 
 package:
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/c/cabinetry/cabinetry-${{ version }}.tar.gz
-  sha256: a111fb3eb0a979555d39fda28ecc358ace6a4a052d31c52df9880d060c9a722c
+  sha256: 1f2e4727c14c29c4ea88b20aa24af156166129f9a82ca763e486a8636871a6f2
 
 build:
-  number: 3
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
   python:
