@@ -1,52 +1,53 @@
-{% set name = "cabinetry" %}
-{% set version = "0.6.0" %}
-{% set python_min = "3.8" %}
+schema_version: 1
+
+context:
+  version: "0.6.0"
+  python_min: "3.8"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: cabinetry
+  version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/c/cabinetry/cabinetry-${{ version }}.tar.gz
   sha256: a111fb3eb0a979555d39fda28ecc358ace6a4a052d31c52df9880d060c9a722c
 
 build:
+  number: 3
   noarch: python
-  number: 2
-  script: {{ PYTHON }} -m pip install . -vv
-  entry_points:
-    - cabinetry = cabinetry.cli:cabinetry
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - cabinetry = cabinetry.cli:cabinetry
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - setuptools >=42
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - pyhf ~=0.7.0
     - iminuit >=2.7.0
     - boost-histogram >=1.0.0
     - tabulate >=0.8.1
     - matplotlib-base >=3.5.0
 
-test:
-  imports:
-    - cabinetry
-  commands:
-    - pip check
-    - cabinetry --help
-  requires:
-    - python {{ python_min }}
-    - pip
+tests:
+  - python:
+      imports:
+        - cabinetry
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - cabinetry --help
 
 about:
-  home: https://github.com/scikit-hep/cabinetry
   license: BSD-3-Clause
-  license_family: BSD
   license_file: LICENSE
   summary: library for building and steering binned template fits
-
   description: |
     cabinetry is a Python library for building and steering binned template fits.
     It is written with applications in High Energy Physics in mind.
@@ -55,8 +56,9 @@ about:
     cabinetry makes heavy use of pyhf for statistical inference, and provides additional utilities to help study and disseminate fit results.
     This includes commonly used visualizations. Due to its modular approach, analyzers are free to use all of cabinetry's functionality or only some pieces.
     cabinetry can be used for inference and visualization with any pyhf-compatible model, whether it was built with cabinetry or not.
-  doc_url: https://cabinetry.readthedocs.io/en/latest/
-  dev_url: https://github.com/scikit-hep/cabinetry
+  homepage: https://github.com/scikit-hep/cabinetry
+  repository: https://github.com/scikit-hep/cabinetry
+  documentation: https://cabinetry.readthedocs.io/en/latest/
 
 extra:
   recipe-maintainers:
