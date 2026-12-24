@@ -32,6 +32,9 @@ requirements:
     - boost-histogram >=1.0.0
     - tabulate >=0.8.1
     - matplotlib-base >=3.5.0
+  extras:
+    contrib:
+      - uproot >=4.1.5
 
 tests:
   - python:
@@ -43,6 +46,14 @@ tests:
         - "*"
   - script:
       - cabinetry --help
+  # Test the modules that need the contrib extra. List its dependencies directly
+  # as cabinetry[extras=[contrib]] requires rattler-build's --v3 option, which
+  # conda-forge does not use.
+  - requirements:
+      run:
+        - uproot >=4.1.5
+    script:
+      - python -c "import cabinetry.contrib.histogram_creator, cabinetry.contrib.histogram_reader"
 
 about:
   license: BSD-3-Clause
