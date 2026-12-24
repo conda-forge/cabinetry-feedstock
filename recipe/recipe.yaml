@@ -1,8 +1,8 @@
 schema_version: 1
 
 context:
-  version: "0.6.0"
-  python_min: "3.8"
+  version: "0.7.0"
+  python_min: "3.10"
 
 package:
   name: cabinetry
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/c/cabinetry/cabinetry-${{ version }}.tar.gz
-  sha256: a111fb3eb0a979555d39fda28ecc358ace6a4a052d31c52df9880d060c9a722c
+  sha256: 1f2e4727c14c29c4ea88b20aa24af156166129f9a82ca763e486a8636871a6f2
 
 build:
-  number: 3
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
   python:
@@ -24,14 +24,21 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - setuptools >=42
+    - hatchling
   run:
     - python >=${{ python_min }}
-    - pyhf ~=0.7.0
-    - iminuit >=2.7.0
+    - pyhf ~=0.8.0
+    # pyhf[minuit]
+    - iminuit >=2.9.0
     - boost-histogram >=1.0.0
+    - hist-base >=2.5.0
     - tabulate >=0.8.1
-    - matplotlib-base >=3.5.0
+    - matplotlib-base >=3.10.0
+    - numpy
+    - pyyaml
+    - jsonschema
+    - click
+    - scipy
   extras:
     contrib:
       - uproot >=4.1.5
